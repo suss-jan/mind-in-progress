@@ -1,0 +1,45 @@
+/* Experimental opening: one camera, one connected scene. Five rooms share the same world; the Commons retains its existing controls. */
+#spatial-sequence{position:relative;height:1100svh;background:#eceeef;color:#24272a;--copper:#4a535a}
+#spatial-sequence[hidden]{display:none}.spatial-viewport{position:sticky;top:0;height:100svh;overflow:clip;background:#eceeef;isolation:isolate}
+#spatial-canvas{display:block;width:100%;height:100%;touch-action:pan-y pinch-zoom;outline:none}
+#spatial-canvas.can-look{cursor:grab}#spatial-canvas.over-exhibit{cursor:pointer}#spatial-canvas.is-looking{cursor:grabbing}
+#spatial-canvas:focus-visible{outline:1px solid #7a858d;outline-offset:-8px}
+.spatial-look-hint{position:absolute;bottom:61px;left:6vw;font-family:var(--sans);font-size:.8125rem;letter-spacing:.02em;color:#747d84;pointer-events:none}
+.spatial-look-hint[hidden]{display:none}.spatial-dark .spatial-look-hint{color:#b4bdc5}
+/* A keyboard path to the existing notes shell, without adding a floating call to action. */
+.spatial-detail:not(:focus-visible){clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap;padding:0}
+.spatial-accessible{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.spatial-ready :is(#invitation,#beliefs,#systems,#learning,#craft,#patterns,#meaning){display:none}
+.spatial-active #world{visibility:hidden}.spatial-active .journey-footer{display:none}
+.spatial-active .masthead{color:#303438}.spatial-active .masthead .edition{visibility:hidden}
+.spatial-active .name-tab{background:#f0f2f3;color:#464d53;border-color:#939ba04d;box-shadow:-3px 4px 16px #20242a0c}
+.spatial-active .name-tab>span:first-child{font-size:.75rem;letter-spacing:.1em}
+.spatial-guide{position:absolute;inset:auto 6vw 30px;display:flex;justify-content:space-between;align-items:center;gap:25px;font-family:var(--sans);font-size:.75rem;letter-spacing:.13em;pointer-events:none;opacity:0;transition:opacity .7s;color:#646c73}
+.spatial-guide #spatial-instruction{font-size:.8125rem;letter-spacing:.03em;display:flex;align-items:center;gap:15px}
+.spatial-guide #spatial-instruction>span{font-size:20px;line-height:1}
+.spatial-awake .spatial-guide{opacity:1}
+.spatial-replay{position:absolute;left:6vw;top:32px;z-index:4;display:flex;align-items:center;gap:14px;font-size:.75rem;color:#5b6167;letter-spacing:.04em;opacity:0;pointer-events:none;transition:opacity .4s;padding:9px 0;border-bottom:1px solid #61697140}
+.spatial-replay span{font-size:18px}.spatial-awake .spatial-replay{opacity:1;pointer-events:auto}.spatial-away .spatial-replay{opacity:0;pointer-events:none}
+.spatial-detail{position:absolute;bottom:83px;right:6vw;font-size:.875rem;letter-spacing:-.02em;border-bottom:1px solid #8b92975e;padding:11px 0;color:#555d66}
+.spatial-detail span{margin-left:25px}.spatial-detail:hover{color:#151c21}.spatial-detail[hidden]{display:none}
+.spatial-ready:not(.spatial-active) .mind-head{filter:grayscale(1)}
+@media(max-width:760px){#spatial-sequence{height:1020svh}.spatial-guide{inset:auto 7vw 24px;align-items:end;gap:12px;letter-spacing:.055em}.spatial-guide #spatial-caption{font-size:.75rem;max-width:155px}.spatial-guide #spatial-instruction{font-size:.75rem;max-width:160px;text-align:right;gap:10px}.spatial-replay{left:7vw;top:22px}.spatial-detail{bottom:72px;right:7vw;font-size:.8125rem;max-width:200px}.spatial-detail span{margin-left:12px}.spatial-active .name-tab{bottom:22%;top:auto}}
+@media(prefers-reduced-motion:reduce){#spatial-sequence{height:900svh}.spatial-guide,.spatial-replay{transition:none}}
+
+.spatial-loading body{background:#eceeef}.spatial-loading :is(#world,#journey,.masthead,.name-tab){visibility:hidden}
+
+.spatial-ready #world{visibility:hidden}
+.spatial-commons .spatial-viewport{position:fixed;inset:0;z-index:0;pointer-events:none}
+.spatial-commons :is(.spatial-guide,.spatial-replay,.spatial-detail,.spatial-look-hint){display:none}
+.spatial-ready #journey{position:relative;z-index:2}
+.spatial-ready #commons{color:#30363c;background:transparent}
+.spatial-ready #commons .map-point strong{background:#eceeefbd}
+.spatial-dark .spatial-guide,.spatial-dark .masthead{color:#d1d6dc}
+.spatial-dark .name-tab{color:#c9ced3;background:#2c333b;border-color:#afb8c044}
+@media(max-width:760px){.spatial-guide #spatial-instruction{max-width:175px}}
+
+/* Retain the refined name-card marks with the restored palette. */
+.name-links button>span{display:inline-flex;align-items:center;gap:10px}
+.external-arrow{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.15;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s}
+.name-links button:hover .external-arrow{transform:translate(2px,-2px)}
+@media(prefers-reduced-motion:reduce){.external-arrow{transition:none}}

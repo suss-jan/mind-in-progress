@@ -1,0 +1,43 @@
+import assert from 'node:assert/strict';
+import * as THREE from '../dist/vendor/three.module.js';
+import {cameraPose,INNER,CAMERA_PATH,smooth,EARLY_END,openingPose,workflowProgress,tokenPosition} from '../dist/spatial/timeline.js';
+// Text textures do not affect collision geometry. No renderer or GPU is needed.
+globalThis.document={createElement:()=>({getContext:()=>({fillRect(){},fillText(){}})})};
+const {buildMindWorld}=await import('../dist/spatial/world.js');
+const {scene,gallery,systems,later}=buildMindWorld();scene.updateMatrixWorld(true);
+const solid=[];scene.traverse(o=>{if(o.isMesh&&!o.userData.texture)solid.push(o);});
+const ray=new THREE.Raycaster();const collisions=[];
+const ancestor=o=>o.name||o.parent?.name||o.parent?.parent?.name||o.geometry.type;
+for(let i=1;i<=4000;i++){
+ systems.gate.rotation.y=-smooth(.548,.569,i/4000/EARLY_END)*Math.PI*.48;scene.updateMatrixWorld(true);
+ const a=cameraPose((i-1)/4000),b=cameraPose(i/4000);
+ const from=new THREE.Vector3(...a.position),delta=new THREE.Vector3(...b.position).sub(from);
+ ray.set(from,delta.clone().normalize());ray.far=delta.length();
+ for(const hit of ray.intersectObjects(solid,false))collisions.push({progress:i/4000,name:ancestor(hit.object),position:hit.point.toArray(),local:hit.point.toArray().map((x,i)=>(x-INNER.origin[i])/INNER.scale)});
+ assert.ok(b.position.every(Number.isFinite));assert.ok(delta.length()<(i/4000>.957?.3:.17),'Camera movement must remain continuous');
+}
+console.log('Camera mesh intersections:',JSON.stringify(collisions));
+assert.equal(collisions.length,0,'Camera must not pass through solid scene surfaces');
+const local=p=>cameraPose(p).position.map((x,i)=>(x-INNER.origin[i])/INNER.scale);
+assert.ok(local(.215*EARLY_END)[2]>0 && local(.29*EARLY_END)[2]<0,'Cross Systems front threshold');
+assert.ok(local(.615*EARLY_END)[2]>-17 && local(.68*EARLY_END)[2]<-17,'Cross Systems rear threshold');
+assert.ok(local(.69*EARLY_END)[2]>-25.65 && local(.73*EARLY_END)[2]<-25.65,'Cross Learning threshold directly up the stair');
+assert.ok(local(.554)[2]<-18 && local(.58)[2]>-18,'Cross Craft threshold');
+assert.ok(local(.695)[2]>-25.65 && local(.71)[2]<-25.65,'Cross Observatory threshold');
+assert.ok(local(.86)[2]<-25.65 && local(.875)[2]>-25.65,'Cross Library threshold after the window');
+assert.ok(local(.943)[2]<0 && local(.957)[2]>0,'Cross final exterior threshold');
+assert.ok(gallery.greeting.isMesh && gallery.greeting.geometry.morphAttributes.position.length===1,'One physical sentence with an assembly morph');
+assert.ok(gallery.greeting.geometry.userData.fragmentCount>30,'Glyph surfaces resolve from separate fragments');
+assert.ok(gallery.greeting.geometry.boundingBox.max.z-gallery.greeting.geometry.boundingBox.min.z>.05,'The greeting has physical depth');
+assert.ok(gallery.emoji.isGroup && gallery.emoji.children.every(o=>!o.userData.texture),'The smile is actual geometry, not a texture');
+assert.equal(openingPose(0).assembly,0);assert.equal(openingPose(2).rise,0);
+assert.ok(openingPose(3.4).assembly>0&&openingPose(3.4).assembly<1&&openingPose(3.4).rise>0,'Fragments reassemble during the lift');
+assert.equal(openingPose(4.8).assembly,1);assert.ok(openingPose(4.8).rise<1,'Assembled sentence continues rising as one object');
+assert.equal(openingPose(6.6).rise,1);assert.equal(openingPose(7.3).emoji,0);assert.equal(openingPose(8.5).emoji,1);assert.equal(openingPose(8.5).reveal,0);
+assert.equal(workflowProgress(.546),workflowProgress(.56),'Information waits at the human gate');
+assert.deepEqual(tokenPosition(.805*EARLY_END),[-2.6,8.77,-34.29]);
+assert.ok(later.craft.room.parent===later.library.room.parent,'Later rooms share world coordinates');
+assert.ok(CAMERA_PATH.every((p,i)=>!i||p.p>CAMERA_PATH[i-1].p));
+let triangles=0,meshes=0;scene.traverse(o=>{if(o.isMesh){meshes++;triangles+=(o.geometry.index?.count||o.geometry.attributes.position.count)/3;}});
+console.log('Passed: 4,000 continuous camera segments; seven thresholds; physical greeting and delayed emoji; human gate; shared world.');
+console.log({meshes,triangles:Math.round(triangles)});

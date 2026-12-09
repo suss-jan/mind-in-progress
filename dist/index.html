@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eceeef">
+  <meta name="description" content="Step inside a mind in progress. Susan Liu's digital garden of technology, learning, craft, patterns and meaning.">
+  <meta property="og:title" content="Susan Liu — A mind in progress">
+  <meta property="og:description" content="A few rooms. Many unfinished questions. Come in, have a look around.">
+  <title>Susan Liu — A mind in progress</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="spatial/spatial.css">
+  <script>document.documentElement.classList.add("spatial-loading")</script>
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#commons">Skip to the room index</a>
+  <div id="world" aria-hidden="true">
+    <div class="world-halo"></div>
+    <div class="head-wrap"><img class="mind-head" src="assets/mind.webp" alt="" width="1200" height="1500" fetchpriority="high"></div>
+    <div class="world-axis axis-one"></div><div class="world-axis axis-two"></div>
+  </div>
+  <header class="masthead"><a href="#invitation" aria-label="Return to the invitation">SL<span class="wordmark-divider"></span><span>A MIND IN PROGRESS</span></a><span class="edition">AN OPEN EXPLORATION</span></header>
+  <button class="name-tab" id="name-trigger" aria-label="Open Susan's name card" aria-haspopup="dialog"><span>SUSAN LIU</span><span class="tab-plus">+</span></button>
+  <section id="spatial-sequence" aria-label="A journey through an architectural mind" hidden>
+    <div class="spatial-viewport">
+      <canvas id="spatial-canvas" tabindex="0" aria-describedby="spatial-controls" aria-label="A typographic greeting rises from the gallery floor. Scroll to enter a sculptural head, follow a workflow through Systems Lab, and travel through five connected rooms before returning to the Commons."></canvas>
+      <p id="spatial-controls" class="spatial-accessible">Scroll to travel. When the view settles in a room, drag to look around. On touch screens, drag horizontally; vertical swipes scroll. With this view focused, left and right arrows turn, Shift with up or down tilts, and Escape returns to the guided view. Enter opens a centred exhibit; Tab reaches room notes and Susan's name card.</p>
+      <div class="spatial-accessible"><h1>Hi, shall we have a chat? 😄</h1><p>A sentence rises from the museum floor. An architectural head contains a small doorway. Scrolling moves through this doorway into Systems Lab.</p><h2>Systems Lab</h2><p>I'm interested not only in what technology can do — but how it becomes useful.</p><p>An information token moves through input, reason, memory, action and a human gate. It then leads through an internal corridor to Learning Studio.</p><h2>Learning Studio</h2><p>Knowledge does not have to remain trapped inside static slides. A bullet becomes an object, another becomes a diagram, and a chart unfolds into space.</p><h2>Craft Atelier</h2><p>Progress does not have to erase what came before. A paper tailoring pattern gains a digital layer.</p><h2>Pattern Observatory</h2><p>Patterns become visible inside complexity. Signals begin to suggest structure.</p><h2>Library of Meaning</h2><p>Notes coming later. What have you been thinking about?</p></div>
+      <div class="spatial-guide"><span id="spatial-caption">A MIND IN PROGRESS</span><span id="spatial-instruction">Scroll to come closer <span aria-hidden="true">↓</span></span></div>
+      <span id="spatial-look-hint" class="spatial-look-hint" aria-hidden="true" hidden>Drag to look around</span>
+      <button class="spatial-replay" id="spatial-replay" aria-label="Replay the museum opening">Replay opening <span aria-hidden="true">↺</span></button>
+      <button class="spatial-detail" id="spatial-detail" data-exhibit="workflows" aria-label="Open notes on the agentic workflow" hidden>A thought in progress <span aria-hidden="true">↗</span></button>
+    </div>
+  </section>
+  <main id="journey">
+    <section class="chapter invitation" id="invitation" data-room="invitation" aria-labelledby="invitation-title">
+      <div class="scene">
+        <div class="invitation-copy"><h1 id="invitation-title">Hi, shall we<br>have a <em>chat?</em><span class="hello-smile">😄</span></h1></div>
+        <div class="opening-foot"><span class="hand-note">a few things on my mind</span><a class="scroll-invite" href="#beliefs"><span>COME A LITTLE CLOSER</span><svg viewBox="0 0 24 32" aria-hidden="true"><path d="M12 1v28M5 22l7 7 7-7"/></svg></a></div>
+      </div>
+    </section>
+    <section class="chapter beliefs" id="beliefs" data-room="beliefs" aria-labelledby="belief-title">
+      <div class="scene">
+        <div class="belief-space">
+          <p class="eyebrow">THE THREAD THAT CONNECTS IT ALL</p>
+          <h2 id="belief-title">I like ideas<br>that can be <em>used.</em></h2>
+          <p class="belief-line line-one">To change how we work.<br>How we learn. How we create.</p>
+          <p class="belief-line line-two">Systems interest me.<br><em>So do the people inside them.</em></p>
+          <div class="concept-thread" aria-label="Technology connects to learning, craft, patterns and meaning"><span>Technology</span><i></i><span>Learning</span><i></i><span>Craft</span><i></i><span>Patterns</span><i></i><span>Meaning</span></div>
+        </div>
+      </div>
+    </section>
+    <section class="chapter systems" id="systems" data-room="systems" aria-labelledby="systems-title">
+      <div class="scene">
+        <div class="room-copy"><p class="eyebrow"><span class="room-no">01</span> SYSTEMS LAB</p><h2 id="systems-title">Possibility,<br><em>put to work.</em></h2><p class="room-statement">A clever tool is a beginning.<br>Making it useful is the interesting part.</p><span class="hand-note">what if these could work together?</span></div>
+        <div class="system-installation" aria-label="Interactive agent architecture">
+          <div class="system-plane"></div>
+          <svg class="system-connections" viewBox="0 0 720 550" aria-hidden="true"><path class="connection" d="M130 265H278Q300 265 300 243V135H400M345 285H490Q520 285 520 315V388M345 285H530V178M345 285V422H220"/><path class="signal-travel" d="M130 265H278Q300 265 300 243V135H400"/><circle cx="345" cy="285" r="184" class="system-orbit"/><circle cx="345" cy="285" r="229" class="system-orbit outer"/></svg>
+          <div class="system-module input-module"><span class="module-small">01 / INTENT</span><span class="module-type">A question</span><span class="module-dot"></span></div>
+          <button class="system-module core-module portal" data-exhibit="agents"><span class="module-small">02 / ORCHESTRATE</span><span class="core-symbol">∴</span><span class="module-type">Agent architecture</span><span class="object-open">EXPLORE <b>↗</b></span></button>
+          <button class="system-module memory-module portal" data-exhibit="memory"><span class="module-small">CONTEXT, CARRIED FORWARD</span><span class="memory-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="module-type">Memory systems</span><span class="object-open">OPEN STUDY <b>↗</b></span></button>
+          <button class="system-module workflow-module portal" data-exhibit="workflows"><span class="module-small">03 / ACT & REFLECT</span><span class="workflow-symbol" aria-hidden="true">○ — ◇ — ○</span><span class="module-type">Agentic workflows</span><span class="object-open">VIEW EXPERIMENT <b>↗</b></span></button>
+          <button class="emerging-note portal" data-exhibit="emerging"><span class="tiny-cross">+</span> At the edges of what's next <span>↗</span></button>
+          <div class="system-console"><button id="run-agent" class="text-control"><span class="play-glyph">▷</span> Follow a thought</button><output id="agent-status" aria-live="polite">A small simulated workflow</output></div>
+        </div>
+        <span class="room-marginalia">USEFULNESS IS A DESIGN PROBLEM.</span>
+      </div>
+    </section>
+    <section class="chapter learning" id="learning" data-room="learning" aria-labelledby="learning-title">
+      <div class="scene">
+        <div class="room-copy"><p class="eyebrow"><span class="room-no">02</span> LEARNING STUDIO</p><h2 id="learning-title">An idea.<br><em>Let loose.</em></h2><p class="room-statement">Knowledge shouldn't have to live<br>inside a static slide.</p><span class="hand-note">understanding is something you do</span></div>
+        <div class="learning-installation">
+          <div class="static-slide" aria-hidden="true"><span>01 / THE WAY WE'VE BEEN TAUGHT</span><strong>An introduction<br>to possibility.</strong><div class="slide-bullet"></div><div class="slide-bullet"></div><div class="slide-bullet"></div><span class="slide-page">01 / 84</span></div>
+          <svg class="learning-paths" viewBox="0 0 720 550" aria-hidden="true"><path d="M330 260Q580 80 560 380M330 260Q150 290 205 400M330 260Q250 40 115 120"/><circle cx="360" cy="260" r="204"/></svg>
+          <div class="quantum-exhibit">
+            <button class="quantum-object portal" data-exhibit="quantum" aria-label="Open Quantum Learning Experiment"><svg viewBox="0 0 340 340" role="img" aria-label="An interactive geometric model of a qubit"><defs><radialGradient id="sphere-shade" cx="35%" cy="30%"><stop offset="0" stop-color="#d3e3df" stop-opacity=".55"/><stop offset="1" stop-color="#688e87" stop-opacity=".06"/></radialGradient></defs><circle cx="170" cy="170" r="131" fill="url(#sphere-shade)"/><g class="quantum-grid"><circle cx="170" cy="170" r="131"/><ellipse cx="170" cy="170" rx="131" ry="43"/><ellipse cx="170" cy="170" rx="45" ry="131" transform="rotate(32 170 170)"/><ellipse cx="170" cy="170" rx="64" ry="131" transform="rotate(-32 170 170)"/><path d="M170 21V319M21 170H319"/></g><path id="quantum-vector" d="M170 170L244 76"/><circle id="quantum-point" cx="244" cy="76" r="7"/><circle cx="170" cy="170" r="4" fill="#657d76"/><text x="177" y="22">|0⟩</text><text x="177" y="331">|1⟩</text></svg><span class="exhibit-caption">Quantum, made tangible <b>↗</b></span></button>
+            <div class="quantum-control"><label for="quantum-angle">Change the perspective <span>θ</span></label><input id="quantum-angle" type="range" min="0" max="180" value="38" aria-label="Rotate the qubit state"><output id="quantum-reading">P(0) = 0.89 · P(1) = 0.11</output></div>
+          </div>
+          <button class="accounting-object portal" data-exhibit="accounting"><span class="module-small">A BALANCE, UNDERSTOOD</span><span class="balance-visual" aria-hidden="true"><i></i><i></i><i></i></span><span>Accounting concepts <b>↗</b></span></button>
+          <button class="knowledge-object portal" data-exhibit="knowledge"><span class="knowledge-symbol" aria-hidden="true">a<span>↔</span>あ</span><span>A living knowledge platform <b>↗</b></span></button>
+          <button class="community-note portal" data-exhibit="community">What if we learned together? <span>↗</span></button>
+        </div>
+        <span class="room-marginalia">FROM INFORMATION TO UNDERSTANDING.</span>
+      </div>
+    </section>
+    <section class="chapter craft" id="craft" data-room="craft" aria-labelledby="craft-title">
+      <div class="scene">
+        <div class="room-copy"><p class="eyebrow"><span class="room-no">03</span> CRAFT ATELIER</p><h2 id="craft-title">Keep the soul.<br><em>Find new forms.</em></h2><p class="room-statement">Some knowledge lives in the hands.<br>Technology should help it travel.</p><span class="hand-note">傳承 — carrying something forward</span></div>
+        <div class="craft-installation"><img class="craft-art" src="assets/craft.webp" alt="Sculptural tailoring paper, charcoal wool and a fine thread in neutral gallery light" width="1536" height="1024" loading="lazy"><svg class="pattern-overlay" viewBox="0 0 720 550" aria-hidden="true"><path d="M200 100L380 80L440 150L410 380L205 420L250 210Z"/><path d="M250 210L380 80M200 100L410 380M205 420L440 150"/><circle cx="250" cy="210" r="5"/><path class="measure-line" d="M160 100V420M151 100H169M151 420H169"/></svg><button class="exhibit-pin craft-pin-one portal" data-exhibit="tailoring"><span class="pin-dot"></span><span>Bespoke, reimagined<small>A PROJECT IN PROGRESS</small></span><b>↗</b></button><button class="exhibit-pin craft-pin-two portal" data-exhibit="heritage"><span class="pin-dot"></span><span>The knowledge in a gesture</span><b>↗</b></button><button class="material-note portal" data-exhibit="tradition"><span>AN OPEN QUESTION</span>What should we carry forward?<b>↗</b></button></div>
+        <span class="room-marginalia">PROGRESS CAN REMEMBER WHERE IT CAME FROM.</span>
+      </div>
+    </section>
+    <section class="chapter patterns" id="patterns" data-room="patterns" aria-labelledby="patterns-title">
+      <div class="scene">
+        <div class="room-copy"><p class="eyebrow"><span class="room-no">04</span> PATTERN OBSERVATORY</p><h2 id="patterns-title">Between noise<br><em>and knowing.</em></h2><p class="room-statement">I like the moment when scattered things<br>begin to suggest a pattern.</p><span class="hand-note">a signal is an invitation to look closer</span></div>
+        <div class="observatory-installation"><canvas id="signal-field" aria-label="An illustrative signal emerging from synthetic noise" role="img"></canvas><div class="chart-coordinate coordinate-top">OBSERVATION FIELD / 04</div><div class="chart-coordinate coordinate-bottom">SYNTHETIC SIGNAL · NOT MARKET DATA</div><button class="orbit-label orbit-one portal" data-exhibit="data"><span class="pin-dot"></span>Data explorations <b>↗</b></button><button class="orbit-label orbit-two portal" data-exhibit="markets"><span class="pin-dot"></span>Market experiments <b>↗</b></button><button class="orbit-label orbit-three portal" data-exhibit="decisions"><span class="pin-dot"></span>Decision models <b>↗</b></button><div class="signal-control"><label for="signal-clarity">Look a little closer<span>NOISE → SIGNAL</span></label><input type="range" id="signal-clarity" min="0" max="100" value="50" aria-label="Reveal the underlying signal"></div><button class="trends-note portal" data-exhibit="trends">Notes from the edge of change <span>↗</span></button></div>
+        <span class="room-marginalia">CURIOSITY BEFORE CERTAINTY.</span>
+      </div>
+    </section>
+    <section class="chapter meaning" id="meaning" data-room="meaning" aria-labelledby="meaning-title">
+      <div class="scene">
+        <div class="room-copy"><p class="eyebrow"><span class="room-no">05</span> LIBRARY OF MEANING</p><h2 id="meaning-title">And what<br><em>does it mean?</em></h2><p class="room-statement">There are questions I don't want<br>to optimise away.</p><span class="hand-note">some things deserve to stay open</span></div>
+        <div class="meaning-installation"><img class="meaning-art" src="assets/meaning.webp" alt="A quiet architectural alcove with worn books and a smooth stone, softly lit from above" width="1200" height="1500" loading="lazy"><button class="reading-label portal" data-exhibit="reading"><span>IN THE MARGINS</span>Camus. Kafka.<br>And the questions they leave.<b>↗</b></button><button class="stone-label portal" data-exhibit="reflection"><span class="pin-dot"></span>On beginning again <b>↗</b></button><button class="passage-label portal" data-exhibit="passages">Words that stay with me <span>↗</span></button></div>
+        <button class="open-question portal" data-exhibit="questions">What have you been thinking about lately? <span>↗</span></button>
+      </div>
+    </section>
+    <section class="chapter commons" id="commons" data-room="commons" aria-labelledby="commons-title">
+      <div class="scene">
+        <div class="commons-copy"><p class="eyebrow">THE COMMONS / ALL CONNECTED</p><h2 id="commons-title">Still here?<br><em>Good.</em></h2><p class="commons-question">What shall we talk about?</p><button class="conversation-link" id="conversation-trigger">Leave a thought <span>↗</span></button><p class="commons-note">You can stay a little longer.<br>There's always another way in.</p></div>
+        <nav class="mind-map" aria-label="Revisit a room"><a href="#systems" class="map-point map-one"><span>01</span><strong>Systems Lab</strong><i></i></a><a href="#learning" class="map-point map-two"><span>02</span><strong>Learning Studio</strong><i></i></a><a href="#craft" class="map-point map-three"><span>03</span><strong>Craft Atelier</strong><i></i></a><a href="#patterns" class="map-point map-four"><span>04</span><strong>Pattern Observatory</strong><i></i></a><a href="#meaning" class="map-point map-five"><span>05</span><strong>Library of Meaning</strong><i></i></a></nav>
+        <footer class="commons-footer"><span>SUSAN LIU <i>·</i> HONG KONG</span><span>Always a work in progress.</span><button id="footer-name">The person behind the rooms ↗</button></footer>
+      </div>
+    </section>
+  </main>
+  <div class="journey-footer" aria-hidden="true"><span id="location-label">AN INVITATION</span><span class="progress-track"><i id="progress-line"></i></span><span id="journey-count">00 / 05</span></div>
+  <dialog id="exhibit-drawer" class="exhibit-drawer" aria-labelledby="exhibit-title"><div class="drawer-inner"><button class="close-drawer" aria-label="Close exhibit">×</button><p class="eyebrow" id="exhibit-room"></p><span class="drawer-index" id="exhibit-index" aria-hidden="true"></span><div class="drawer-content"><p class="exhibit-status" id="exhibit-status"></p><h2 id="exhibit-title"></h2><p id="exhibit-description"></p><div class="exhibit-notebook"><span>ON MY MIND</span><p id="exhibit-question"></p></div><div id="exhibit-extra"></div><p class="drawer-footnote">An unfinished thought is a good place to start a conversation.</p></div></div></dialog>
+  <dialog id="name-drawer" class="name-drawer" aria-labelledby="name-title"><button class="close-drawer" aria-label="Close name card">×</button><span class="name-eyebrow">THE PERSON BEHIND THE ROOMS</span><div class="name-monogram" aria-hidden="true">sl.</div><h2 id="name-title">Susan Liu</h2><p class="name-interests">Technology / AI / Systems / Learning</p><p class="name-location">Hong Kong</p><p class="name-bio">Curious about how technology can help people work, learn and create. Usually connecting things that don't appear related.</p><div class="name-links"><button data-profile="linkedin">LinkedIn <span>ADDING SOON <svg class="external-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M4.5 4H12v7.5"/></svg></span></button><button data-profile="cv">CV <span>ADDING SOON <svg class="external-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M4.5 4H12v7.5"/></svg></span></button><button data-profile="email">Email <span>ADDING SOON <svg class="external-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M4.5 4H12v7.5"/></svg></span></button><button id="explore-projects">Explore the rooms <span><svg class="external-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M4.5 4H12v7.5"/></svg></span></button></div><p class="profile-feedback" id="profile-feedback" aria-live="polite"></p><span class="name-end">Let's find something worth exploring.</span></dialog>
+  <dialog id="conversation-drawer" class="conversation-drawer" aria-labelledby="conversation-title"><button class="close-drawer" aria-label="Close conversation">×</button><p class="eyebrow">A CONVERSATION CAN START ANYWHERE</p><h2 id="conversation-title">What's on<br><em>your mind?</em></h2><label for="visitor-thought">An idea, a question, something that changed your perspective.</label><textarea id="visitor-thought" rows="5" placeholder="I've been thinking about…"></textarea><button id="copy-thought" class="conversation-link">Keep a copy of this thought <span>↗</span></button><p id="thought-status" aria-live="polite">The mailbox is still taking shape. This prototype doesn't send or save your words.</p></dialog>
+  <noscript><style>#world,.masthead,.name-tab,.journey-footer,.opening-foot,.portal,.system-console,.quantum-control,.signal-control,.conversation-link{display:none!important}.chapter{height:auto!important;min-height:100vh}.scene{position:relative;height:auto;min-height:100vh;padding:100px 8vw;opacity:1!important;transform:none!important}.room-copy,.belief-space,.invitation-copy,.commons-copy{position:relative!important;inset:auto!important;transform:none!important}.invitation h1{animation:none!important;opacity:1!important;transform:none!important}.system-installation,.learning-installation,.craft-installation,.observatory-installation,.meaning-installation{position:relative!important;inset:auto!important;transform:none!important;margin:40px auto;width:100%;height:60vh}.commons{min-height:110vh}.mind-map{position:relative;inset:auto;display:flex;flex-direction:column;gap:20px}.map-point{position:relative;inset:auto!important}.commons-footer{position:relative;inset:auto;margin-top:50px}</style></noscript>
+</body>
+</html>
